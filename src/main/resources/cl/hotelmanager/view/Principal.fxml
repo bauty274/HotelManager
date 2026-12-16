@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.hotelmanager.controller.PrincipalController"
+            prefHeight="760.0"
+            prefWidth="1150.0"
+            style="-fx-background-color: #f4f6f9;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              prefHeight="65"
+              style="-fx-background-color: #263445;">
+            <padding>
+                <Insets left="25" right="25"/>
+            </padding>
+            <Label text="HotelManager"
+                   style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="Sistema de Gestión Hotelera"
+                   style="-fx-text-fill: #dce3eb; -fx-font-size: 14px;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" prefWidth="210"
+              style="-fx-background-color: #34495e;">
+            <padding>
+                <Insets top="25" left="15" right="15"/>
+            </padding>
+
+            <Label text="MENÚ PRINCIPAL"
+                   style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+            <Button text="Inicio" onAction="#mostrarInicio" maxWidth="Infinity"/>
+            <Button text="Clientes" onAction="#mostrarClientes" maxWidth="Infinity"/>
+            <Button text="Empleados" onAction="#mostrarEmpleados" maxWidth="Infinity"/>
+            <Button text="Habitaciones" onAction="#mostrarHabitaciones" maxWidth="Infinity"/>
+            <Button text="Reservas" onAction="#mostrarReservas" maxWidth="Infinity"/>
+            <Button text="Pagos" onAction="#mostrarPagos" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="25" right="25" bottom="25" left="25"/>
+            </padding>
+
+            <Label fx:id="lblTitulo"
+                   text="Bienvenido a HotelManager"
+                   style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #263445;"/>
+
+            <Label fx:id="lblSubtitulo"
+                   text="Selecciona una opción del menú para comenzar."
+                   wrapText="true"
+                   style="-fx-font-size: 14px; -fx-text-fill: #666666;"/>
+
+            <VBox fx:id="panelFormulario" spacing="10"
+                  visible="false" managed="false"
+                  style="-fx-background-color: white; -fx-background-radius: 8;">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <Label fx:id="lblFormulario"
+                       text="Datos"
+                       style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #263445;"/>
+
+                <!-- Datos de personas -->
+                <HBox fx:id="filaRut" spacing="10">
+                    <TextField fx:id="txtRut" promptText="RUT" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtNombre" promptText="Nombre" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtApellido" promptText="Apellido" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <HBox fx:id="filaCorreo" spacing="10">
+                    <TextField fx:id="txtCorreo" promptText="Correo electrónico" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtTelefono" promptText="Teléfono" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtCargo" promptText="Cargo" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- Datos de habitaciones -->
+                <HBox fx:id="filaHabitacion" spacing="10">
+                    <TextField fx:id="txtNumero" promptText="Número de habitación" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtPiso" promptText="Piso" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbEstadoHabitacion" promptText="Estado" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbTipoHabitacion" promptText="Tipo de habitación" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- Datos de reservas -->
+                <HBox fx:id="filaFechaReserva" spacing="10">
+                    <DatePicker fx:id="dpFechaReserva" promptText="Fecha de reserva" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <DatePicker fx:id="dpFechaEntrada" promptText="Fecha de entrada" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <DatePicker fx:id="dpFechaSalida" promptText="Fecha de salida" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <HBox fx:id="filaReserva" spacing="10">
+                    <ComboBox fx:id="cmbEstadoReserva" promptText="Estado de reserva" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtPrecioNoche" promptText="Precio por noche" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbCliente" promptText="ID Cliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbHabitacion" promptText="ID Habitación" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbEmpleado" promptText="ID Empleado" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <!-- Datos de pagos -->
+                <HBox fx:id="filaPago" spacing="10">
+                    <DatePicker fx:id="dpFechaPago" promptText="Fecha de pago" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="txtMonto" promptText="Monto" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbMetodoPago" promptText="Método de pago" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbEstadoPago" promptText="Estado del pago" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="cmbReserva" promptText="ID Reserva" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Button text="Agregar" onAction="#agregarRegistro"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    <Button text="Editar" onAction="#editarRegistro"
+                            style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+                    <Button text="Eliminar" onAction="#eliminarRegistro"
+                            style="-fx-background-color: #c0392b; -fx-text-fill: white;"/>
+                    <Button text="Limpiar" onAction="#limpiarFormulario"/>
+                </HBox>
+
+                <Label text="Selecciona un registro de la tabla para editarlo o eliminarlo."
+                       style="-fx-text-fill: #666666; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <TableView fx:id="tablaDatos"
+                       VBox.vgrow="ALWAYS"
+                       prefHeight="400"/>
+        </VBox>
+    </center>
+</BorderPane>
+
+

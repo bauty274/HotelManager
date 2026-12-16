@@ -1,0 +1,17 @@
+# Archivos compilados de Maven
+target/
+
+# Archivos compilados de Java
+*.class
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Configuración privada de NetBeans
+nbproject/private/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
